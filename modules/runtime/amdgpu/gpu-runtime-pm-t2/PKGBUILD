@@ -14,7 +14,7 @@ _hash=$(curl -fsSL "https://cdn.kernel.org/pub/linux/kernel/v${_upstream%%.*}.x/
 [[ -n ${_hash:?Cannot find Hashes for kernel ${_kver}.} ]]
 
 pkgname=kait2en-gpu-runtime-pm-t2
-pkgver=7.3.5_arch1_Watanare_Uninstall_Omarchy_T2_4_t2.r47.18ad2b0
+pkgver=7.3.6_arch1_Watanare_Trans_Women_Are_Women_T2_2_t2.r47.18ad2b0
 pkgrel=1
 pkgdesc="Patched AMDGPU module with Apple GMUX runtime Power Management. built for T2 kernel (linux-t2) - (Supported; MacBook Pro 15,1/16,1/16,4 - iMac20,1/20,2)"
 arch=('x86_64')
