@@ -1,0 +1,39 @@
+# Maintainer: Turann_ (turannul) <turanull000@gmail.com>
+# Packager: Turann_ (turannul) <turanull000@gmail.com>
+
+_pkgbase=fruitjuice
+pkgname=fruitjuice-dkms
+pkgver=0
+pkgrel=1
+pkgdesc="iDevice battery module"
+arch=('any')
+url="https://github.com/turannul/fruitjuice"
+license=('GPL-2.0-only')
+depends=('dkms')
+optdepends=(
+    'linux-cachyos-headers: build modules against the Cachy kernel'
+    'linux-headers: build modules against the Arch kernel'
+    'linux-t2-headers: build modules against the T2 kernel'
+)
+makedepends=('git')
+conflicts=("$pkgname-git")
+source=("git+${url}.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  local _module _revision _commit
+  _module=$(sed -n 's/^[[:space:]]*PACKAGE_VERSION[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$srcdir/fruitjuice/mod/dkms.conf")
+  _revision=$(git -C "$srcdir/fruitjuice" rev-list --count HEAD -- mod)
+  _commit=$(git -C "$srcdir/fruitjuice" log -1 --format="%h" -- mod)
+  printf '%s.r%s.%s' "${_module:?}" "${_revision:?}" "${_commit:?}"
+}
+
+package() {
+  local _mod_ver=$(sed -n 's/^[[:space:]]*PACKAGE_VERSION[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$srcdir/fruitjuice/mod/dkms.conf")
+  local _dst="${pkgdir}/usr/src/${_pkgbase}-${_mod_ver}"
+  install -d -m0755 "$_dst"
+  install -Dm644 "$srcdir/fruitjuice/mod/fruitjuice.c" "$_dst/fruitjuice.c"
+  install -Dm644 "$srcdir/fruitjuice/mod/Makefile" "$_dst/Makefile"
+  install -Dm644 "$srcdir/fruitjuice/mod/dkms.conf" "$_dst/dkms.conf"
+  install -Dm644 "$srcdir/fruitjuice/mod/modules-load.d/fruitjuice.conf" "$pkgdir/usr/lib/modules-load.d/fruitjuice.conf"
+}
