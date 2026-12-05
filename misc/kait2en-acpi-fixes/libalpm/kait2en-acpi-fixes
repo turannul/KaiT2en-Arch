@@ -1,0 +1,15 @@
+#!/bin/bash
+declare -a kernels=()
+
+for module_dir in /usr/lib/modules/*; do
+    [[ -r "$module_dir/pkgbase" ]] || continue
+    kernels+=("${module_dir##*/}")
+done
+((${#kernels[@]})) || exit 0
+mapfile -t kernels < <(printf '%s\n' "${kernels[@]}" | sort -u)
+
+if [[ -x /usr/share/libalpm/scripts/limine-mkinitcpio-install ]]; then
+    printf 'usr/lib/modules/%s/pkgbase\n' "${kernels[@]}" | /usr/share/libalpm/scripts/limine-mkinitcpio-install
+else
+    printf 'usr/lib/modules/%s/pkgbase\n' "${kernels[@]}" | /usr/share/libalpm/scripts/mkinitcpio install
+fi

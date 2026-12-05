@@ -1,0 +1,13 @@
+[Trigger]
+Type = Path
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Target = usr/lib/kait2en-acpi-fixes/acpi-autofix.py
+Target = usr/lib/initcpio/acpi_override/
+
+[Action]
+Description = Rebuilding initramfs images with the T2 ACPI overrides...
+When = PostTransaction
+NeedsTargets
+Exec = /usr/share/libalpm/scripts/kait2en-acpi-fixes

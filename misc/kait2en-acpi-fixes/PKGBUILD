@@ -1,0 +1,39 @@
+# Maintainer: André Eikmeyer (deqrocks) <dev@deq.rocks>
+# Packager: Turann_ (turannul) <turanull000@gmail.com>
+
+pkgname=kait2en-acpi-fixes
+pkgver=r6.6915384
+pkgrel=1
+pkgdesc="T2 Mac ACPI firmware fixes (CpuSSDT dynamic-load and DSDT _OSC overrides)"
+arch=('any')
+url="https://github.com/kaiT2en/KaiT2en-Fedora"
+license=('GPL-3.0-or-later')
+groups=('kait2en')
+depends=('python' 'acpica' 'mkinitcpio>=42')
+makedepends=('git')
+install="$pkgname.install"
+source=("git+https://github.com/kaiT2en/KaiT2en-Fedora.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  local _revision _commit _p="$srcdir/KaiT2en-Fedora" _path="scripts/fedora/acpi-autofix.py"
+  _revision=$(git -C "$_p" rev-list --count HEAD -- "$_path")
+  _commit=$(git -C "$_p" log -1 --format="%h" -- "$_path")
+  printf 'r%s.%s' "${_revision:?}" "${_commit:?}"
+}
+
+prepare() {
+    local script="$srcdir/KaiT2en-Fedora/scripts/fedora/acpi-autofix.py"
+    sed -i 's|^\s*if distro_id != "fedora" and "fedora" not in id_like:|    if distro_id not in {"fedora", "arch"} and "fedora" not in id_like and "arch" not in id_like:  # patched for Arch|' "$script"
+    sed -i 's|^DEPLOY_DIR = Path("/usr/local/lib/firmware/acpi")$|DEPLOY_DIR = Path("/usr/lib/initcpio/acpi_override")  # patched for Arch|' "$script"
+    sed -i -e '/acpi_override="yes"/d' -e '/acpi_table_dir=/d' "$script"
+}
+
+package() {
+    install -Dm0755 "$srcdir/KaiT2en-Fedora/scripts/fedora/acpi-autofix.py" "$pkgdir/usr/lib/kait2en-acpi-fixes/acpi-autofix.py"
+    install -dm0755 "$pkgdir/usr/lib/initcpio/acpi_override"
+    install -D -m0644 "$startdir/mkinitcpio.conf.d/00-kait2en-acpi-fixes.conf" "$pkgdir/etc/mkinitcpio.conf.d/00-kait2en-acpi-fixes.conf"
+    install -Dm0644 "$startdir/libalpm/70-kait2en-acpi-fixes.hook" "$pkgdir/usr/share/libalpm/hooks/70-kait2en-acpi-fixes.hook"
+    install -Dm0755 "$startdir/libalpm/kait2en-acpi-fixes" "$pkgdir/usr/share/libalpm/scripts/kait2en-acpi-fixes"
+    install -Dm0644 "$srcdir/KaiT2en-Fedora/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

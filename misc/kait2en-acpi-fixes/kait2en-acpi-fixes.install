@@ -1,0 +1,60 @@
+_acpi_autofix=/usr/lib/kait2en-acpi-fixes/acpi-autofix.py
+_acpi_table_dir=/usr/lib/initcpio/acpi_override
+
+_acpi_owned_tables() {
+	local table base
+	for table in "$_acpi_table_dir"/*.aml; do
+		[[ -f $table ]] || continue
+		base=${table##*/}
+		[[ -f "$_acpi_table_dir/.kait2en-${base%.aml}.sha256" ]] && printf '%s\n' "$table"
+	done
+}
+
+_acpi_any_tables() {
+	local table
+	for table in "$_acpi_table_dir"/*.aml; do
+		[[ -f $table ]] && return 0
+	done
+	return 1
+}
+
+_acpi_run_autofix() {
+	local status
+	python3 "$_acpi_autofix"
+	status=$?
+	(( status == 0 )) && return 0
+	cat >&2 <<-WARNING
+
+		==> [kait2en-acpi-fixes] the ACPI autofix did not run cleanly (exit $status).
+		==> [kait2en-acpi-fixes] it is safe to re-run it: python3 $_acpi_autofix
+	WARNING
+	return 0
+}
+
+_acpi_drop_tables() {
+	local table base
+	while IFS= read -r table; do
+		base=${table##*/}
+		rm -f "$_acpi_table_dir/.kait2en-${base%.aml}.sha256"
+		rm -f "$table"
+	done < <(_acpi_owned_tables)
+	if _acpi_any_tables; then
+		echo "==> [kait2en-acpi-fixes] not owned by this package, left in $_acpi_table_dir:" >&2
+		for table in "$_acpi_table_dir"/*.aml; do
+			[[ -f $table ]] && echo "==>   $table" >&2
+		done
+	fi
+	return 0
+}
+
+post_install() {
+	_acpi_run_autofix
+}
+
+post_upgrade() {
+	post_install
+}
+
+pre_remove() {
+	_acpi_drop_tables
+}
