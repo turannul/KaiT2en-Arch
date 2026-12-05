@@ -82,6 +82,12 @@ usr/src/fruitjuice-2.1.1_2.0.1.r31.g3ee50ba/Makefile
 usr/src/fruitjuice-2.1.1_2.0.1.r31.g3ee50ba/dkms.conf
 usr/src/fruitjuice-2.1.1_2.0.1.r31.g3ee50ba/fruitjuice.c
 
+# fruitjuice-dkms
+usr/lib/modules-load.d/fruitjuice.conf
+usr/src/fruitjuice-2.2.0/Makefile
+usr/src/fruitjuice-2.2.0/dkms.conf
+usr/src/fruitjuice-2.2.0/fruitjuice.c
+
 # hid_t2magicmouse-dkms
 usr/lib/modprobe.d/00-kait2en-hid-t2magicmouse.conf
 usr/share/licenses/hid_t2magicmouse-dkms/LICENSE
