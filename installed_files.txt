@@ -92,6 +92,13 @@ usr/src/hid_t2magicmouse-0.1/dkms.conf
 usr/src/hid_t2magicmouse-0.1/hid-ids.h
 usr/src/hid_t2magicmouse-0.1/hid_t2magicmouse.c
 
+# kait2en-acpi-fixes
+etc/mkinitcpio.conf.d/00-kait2en-acpi-fixes.conf
+usr/lib/kait2en-acpi-fixes/acpi-autofix.py
+usr/share/libalpm/hooks/70-kait2en-acpi-fixes.hook
+usr/share/libalpm/scripts/kait2en-acpi-fixes
+usr/share/licenses/kait2en-acpi-fixes/LICENSE
+
 # kait2en-assets
 usr/share/fonts/kait2en/JetBrainsMono-Medium.ttf
 usr/share/fonts/kait2en/JetBrainsMono-Regular.ttf
