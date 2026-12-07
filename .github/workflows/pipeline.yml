@@ -54,6 +54,7 @@ on:
           - t2-ave
           - t2bdrm-dkms
           - t2-debug
+          - t2-dfr-creator
           - t2-dgpu-control
           - t2-drop
           - t2-dsp

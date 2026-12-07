@@ -3,7 +3,7 @@
 
 pkgname=kait2en-apps-meta
 pkgver=0.5.0
-pkgrel=2
+pkgrel=3
 pkgdesc="KaiT2en applications metapackage."
 arch=('any')
 url="https://github.com/kaiT2en/KaiT2en-Fedora"
@@ -12,6 +12,7 @@ depends=('t2-ave' 't2-touchid' 'kait2en-audio-meta')
 optdepends=(
     't2-airshare: Share files with Android phones over Quick Share and with Apple devices over AirDrop'
     't2-cpu-control: CPU power limit and thermal telemetry controller'
+    't2-dfr-creator: Create Touch Bar icons from images, text and glyphs (Touch Bar required)'
     't2-debug: Live Apple T2 (bridgeOS) debugger over the Instruments dtservicehub'
     't2-dgpu-control: Discrete GPU power and boot-GPU selector for dual-GPU Macs'
     't2-fan-control: Fan speed controller and monitor'

@@ -1,0 +1,51 @@
+# Maintainer: André Eikmeyer (deqrocks) <dev@deq.rocks>
+# Packager: Turann_ (turannul) <turanull000@gmail.com>
+# Contributor: mordu646 <dwaldecker@pm.me>
+
+pkgname=t2-dfr-creator
+pkgver=0
+pkgrel=1
+pkgdesc="Create Touch Bar icons from images, text and glyphs (for t2-touchbar)"
+arch=('any')
+url="https://kait2en.org/documentation.html#t2-touch-bar"
+license=('GPL-3.0-or-later')
+groups=('kait2en-apps')
+depends=(
+    'python' 'python-gobject' 'gtk4' 'libadwaita' 'python-pillow'
+    'potrace' 'librsvg' 'fontconfig' 'glib2' 't2-touchbar'
+)
+optdepends=(
+    'nerd-fonts: Nerd Font glyphs in the picker'
+)
+makedepends=('git')
+provides=("$pkgname-git")
+conflicts=("$pkgname-git")
+replaces=("$pkgname-git")
+source=("git+https://github.com/kaiT2en/KaiT2en-Fedora.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  local _version _revision _commit _p="$srcdir/KaiT2en-Fedora/apps/$pkgname"
+  _version=$(sed -n 's/^[[:space:]]*VERSION[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "$_p/dfr_studio/creator.py" | head -n1)
+  _revision=$(git -C "$_p" rev-list --count HEAD -- .)
+  _commit=$(git -C "$_p" log -1 --format="%h" -- .)
+  printf '%s.r%s.%s' "${_version:?}" "${_revision:?}" "${_commit:?}"
+}
+
+prepare() {
+    sed -i 's|sys.path.insert(0, "/usr/local/share/t2-dfr-creator")|sys.path.insert(0, "/usr/share/t2-dfr-creator")|' \
+        "$srcdir/KaiT2en-Fedora/apps/$pkgname/t2-dfr-creator"
+    sed -i 's|/usr/local/bin/t2-dfr-creator|/usr/bin/t2-dfr-creator|g' \
+        "$srcdir/KaiT2en-Fedora/apps/$pkgname/org.t2dfrcreator.gtk.desktop"
+}
+
+package() {
+    install -d -m0755 "$pkgdir/usr/bin" "$pkgdir/usr/share/t2-dfr-creator/dfr_studio" "$pkgdir/usr/share/applications" "$pkgdir/usr/share/icons/hicolor/scalable/apps"
+    install -m0755 "$srcdir/KaiT2en-Fedora/apps/$pkgname/t2-dfr-creator" "$pkgdir/usr/bin/t2-dfr-creator"
+    for _f in "$srcdir/KaiT2en-Fedora/apps/$pkgname"/dfr_studio/*.py; do
+        install -m0644 "$_f" "$pkgdir/usr/share/t2-dfr-creator/dfr_studio/${_f##*/}"
+    done
+    install -m0644 "$srcdir/KaiT2en-Fedora/apps/$pkgname/org.t2dfrcreator.gtk.desktop" "$pkgdir/usr/share/applications/org.t2dfrcreator.gtk.desktop"
+    install -m0644 "$srcdir/KaiT2en-Fedora/apps/$pkgname/org.t2dfrcreator.gtk.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/org.t2dfrcreator.gtk.svg"
+    install -D -m0644 "$srcdir/KaiT2en-Fedora/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
