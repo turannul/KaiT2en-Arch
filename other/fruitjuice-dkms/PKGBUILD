@@ -3,7 +3,7 @@
 
 _pkgbase=fruitjuice
 pkgname=fruitjuice-dkms
-pkgver=2.3.0.r2.3430108
+pkgver=2.3.1.r3.24eaf64
 pkgrel=1
 pkgdesc="iDevice battery module"
 arch=('any')
