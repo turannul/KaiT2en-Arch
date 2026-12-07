@@ -3,7 +3,7 @@
 
 pkgname=fruitjuice
 pkgver=2.2.2.r4.3430108
-pkgrel=1
+pkgrel=2
 pkgdesc="iDevice battery bridge"
 arch=('any')
 url="https://github.com/turannul/fruitjuice"
@@ -36,6 +36,6 @@ build() {
 package() {
   install -Dm755 "$srcdir/target/release/fruitjuiced" "$pkgdir/usr/bin/fruitjuiced"
   install -Dm644 "$srcdir/fruitjuice/daemon/fruitjuiced.service" "$pkgdir/usr/lib/systemd/user/fruitjuiced.service"
-  install -Dm644 "$srcdir/fruitjuice/daemon/udev/rules.d/99-fruitjuice.rules" "$pkgdir/usr/lib/udev/rules.d/99-fruitjuice.rules"
+  install -Dm644 "$srcdir/fruitjuice/daemon/udev/rules.d/60-fruitjuice.rules" "$pkgdir/usr/lib/udev/rules.d/60-fruitjuice.rules"
   install -Dm644 "$srcdir/fruitjuice/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
