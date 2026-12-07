@@ -76,7 +76,7 @@ usr/lib/lv2/bankstown.lv2/manifest.ttl
 # fruitjuice
 usr/bin/fruitjuiced
 usr/lib/systemd/user/fruitjuiced.service
-usr/lib/udev/rules.d/99-fruitjuice.rules
+usr/lib/udev/rules.d/60-fruitjuice.rules
 usr/share/licenses/fruitjuice/LICENSE
 
 # fruitjuice-dkms
