@@ -2829,6 +2829,21 @@ usr/share/applications/org.t2debug.gtk.desktop
 usr/share/icons/hicolor/scalable/apps/org.t2debug.gtk.svg
 usr/share/licenses/t2-debug/LICENSE
 
+# t2-dfr-creator
+usr/bin/t2-dfr-creator
+usr/share/applications/org.t2dfrcreator.gtk.desktop
+usr/share/icons/hicolor/scalable/apps/org.t2dfrcreator.gtk.svg
+usr/share/licenses/t2-dfr-creator/LICENSE
+usr/share/t2-dfr-creator/dfr_studio/__init__.py
+usr/share/t2-dfr-creator/dfr_studio/__main__.py
+usr/share/t2-dfr-creator/dfr_studio/creator.py
+usr/share/t2-dfr-creator/dfr_studio/help.py
+usr/share/t2-dfr-creator/dfr_studio/i18n.py
+usr/share/t2-dfr-creator/dfr_studio/launcher.py
+usr/share/t2-dfr-creator/dfr_studio/normalize.py
+usr/share/t2-dfr-creator/dfr_studio/sources.py
+usr/share/t2-dfr-creator/dfr_studio/vectorize.py
+
 # t2-dgpu-control
 usr/bin/t2-dgpu-control
 usr/lib/systemd/system/kait2en-amdgpu-profile-resume.service

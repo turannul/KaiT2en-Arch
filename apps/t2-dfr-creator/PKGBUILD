@@ -3,7 +3,7 @@
 # Contributor: mordu646 <dwaldecker@pm.me>
 
 pkgname=t2-dfr-creator
-pkgver=0
+pkgver=0.3.0.r1.149c1a1
 pkgrel=1
 pkgdesc="Create Touch Bar icons from images, text and glyphs (for t2-touchbar)"
 arch=('any')
