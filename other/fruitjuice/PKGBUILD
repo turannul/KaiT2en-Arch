@@ -2,7 +2,7 @@
 # Packager: Turann_ (turannul) <turanull000@gmail.com>
 
 pkgname=fruitjuice
-pkgver=2.2.2.r5.24eaf64
+pkgver=2.3.0.r4.d250048
 pkgrel=1
 pkgdesc="iDevice battery bridge"
 arch=('any')
